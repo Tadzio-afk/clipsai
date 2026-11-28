@@ -51,6 +51,8 @@ setup(
     },
     include_package_data=True,
     extras_require={
+        # OpenAI Whisper as an alternative transcriber (WhisperTranscriber)
+        "whisper": ["openai-whisper"],
         "dev": [
             "black",
             "black[jupyter]",

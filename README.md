@@ -50,6 +50,18 @@ print("StartTime: ", clips[0].start_time)
 print("EndTime: ", clips[0].end_time)
 ```
 
+#### Transcribing with OpenAI Whisper instead
+
+`WhisperTranscriber` uses [OpenAI Whisper](https://github.com/openai/whisper) directly (install it with `pip install openai-whisper`, or from a fork) and returns the same `Transcription`, so `ClipFinder` works unchanged.
+
+```python
+from clipsai import ClipFinder, WhisperTranscriber
+
+transcriber = WhisperTranscriber(model_size="small")
+transcription = transcriber.transcribe(audio_file_path="/abs/path/to/video.mp4")
+clips = ClipFinder().find_clips(transcription=transcription)
+```
+
 ### Resizing a video
 
 A hugging face access token is required to resize a video since [Pyannote](https://github.com/pyannote/pyannote-audio) is utilized for speaker diarization. You won't be charged for using Pyannote and instructions are on the [Pyannote HuggingFace ](https://huggingface.co/pyannote/speaker-diarization-3.0#requirements) page. For resizing the original video to the desired aspect ratio, refer to the resizing reference.
