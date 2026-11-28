@@ -36,10 +36,6 @@ setup(
         "scipy",
         "torch",
     ],
-    extras_require={
-        # OpenAI Whisper as an alternative transcriber (WhisperTranscriber)
-        "whisper": ["openai-whisper"],
-    },
     zip_safe=False,
     python_requires=">=3.9",
     classifiers=[
@@ -55,6 +51,8 @@ setup(
     },
     include_package_data=True,
     extras_require={
+        # OpenAI Whisper as an alternative transcriber (WhisperTranscriber)
+        "whisper": ["openai-whisper"],
         "dev": [
             "black",
             "black[jupyter]",
