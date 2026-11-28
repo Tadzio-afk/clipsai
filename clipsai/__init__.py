@@ -6,6 +6,7 @@ from .media.editor import MediaEditor
 from .media.video_file import VideoFile
 from .resize.resize import resize
 from .transcribe.transcriber import Transcriber
+from .transcribe.whisper_transcriber import WhisperTranscriber
 
 # Types
 from .clip.clip import Clip
@@ -27,6 +28,7 @@ __all__ = [
     "Transcriber",
     "Transcription",
     "VideoFile",
+    "WhisperTranscriber",
     "Word",
     "resize",
 ]
